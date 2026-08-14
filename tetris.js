@@ -18,10 +18,10 @@ const tetromino_o = [
 ];
 
 const tetromino_i = [
-    [1,0,0,0],
-    [1,0,0,0],
-    [1,0,0,0],
-    [1,0,0,0]
+    [0,0,0,0],
+    [1,1,1,1],
+    [0,0,0,0],
+    [0,0,0,0]
 ];
 
 const tetromino_s = [
@@ -48,36 +48,68 @@ const tetromino_l = [
     [0,1,1]
 ];
 
-const tetromino_table = {t: 0, o: 1, i: 2, s: 3, z: 4, j: 5, l: 6};
 const tetrominos = [tetromino_t, tetromino_o, tetromino_i, tetromino_s, tetromino_z, tetromino_j, tetromino_l];
+
+let currentTetro;
+let currentTetroX;
+let currentTetroY;
 
 // GAME LOGIC:
 
 // FAKED UPDATE:
 
 function update() {
-    if (ableLowerPiece()) {
-        lowerPiece();
+    if (ableLowerTetro()) {
+        lowerTetro();
     } else {
-        landPiece();
-        spawnPiece();
+        landTetro();
+        spawnTetro();
     }
     render();
 };
 
-function ableLowerPiece() {
-    return !bottomCollisionDetected();
+function ableLowerTetro() {
+    return !bottomColDetected();
 }
 
-function bottomCollisionDetected() {};
+function bottomColDetected() {};
 
-function lowerPiece() {};
+function lowerTetro() {};
 
-function landPiece() {};
+function landTetro() {};
 
-function spawnPiece() {
+function spawnTetro() {
     var choice = Math.floor(Math.random() * 7);
+    currentTetro = tetrominos[choice];
+    currentTetroX = 3;
+    currentTetroY = 0;
     drop(tetrominos[choice]);
 };
 
-function drop(piece) {}
+function drop(tetro) {
+    // Hacer que vaya iterando por la matríz del tablero y, arrancando en la posición de currentTetroX y currentTetroY, reemplazar los 0 en la matríz del tablero por 1 al iterar por el tetromino.
+    
+    
+};
+
+function rotate_clkWise(tetro) {
+    currentTetro = reverse(transpose(tetro));
+    return currentTetro
+};
+
+function rotate_aClkWise(tetro) {
+    currentTetro = transpose(tetro)
+    return currentTetro
+};
+
+const transpose = matrix => matrix[0].map((_, colIndex) => matrix.map(row => row[colIndex]));
+
+const reverse = matrix => matrix.map(row => row.reverse());
+
+console.log(currentTetro);
+console.log("Transpose:", transpose(tetromino_t));
+console.log("Reverse:", reverse(tetromino_t));
+console.log("Rotate right:", rotate_clkWise(tetromino_t));
+console.log("Rotate left", rotate_aClkWise(tetromino_t));
+console.log(currentTetro);
+
