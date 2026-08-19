@@ -83,14 +83,33 @@ function spawnTetro() {
     currentTetro = tetrominos[choice];
     currentTetroX = 3;
     currentTetroY = 0;
-    drop(tetrominos[choice]);
 };
 
-function drop(tetro) {
-    // Hacer que vaya iterando por la matríz del tablero y, arrancando en la posición de currentTetroX y currentTetroY, reemplazar los 0 en la matríz del tablero por 1 al iterar por el tetromino.
-    
-    
+function landTetro(tetro) {
+    for (let y = 0; y < tetro.length; y++) {
+        for (let x = 0; x < tetro.length; x++) {
+            if (tetro[y][x] !== 0) {
+                board[currentTetroY + y][currentTetroX + x] = tetro[y][x];
+            }
+        }
+    }    
 };
+
+function render() {
+    for (let y = 0; y < board.length; y++) {
+        for (let x = 0; x < board.length; x++) {
+            drawCell(x, y, board[y][x]);
+        }
+    }
+
+    for (let y = 0; y < currentTetro.length; y++) {
+        for (let x = 0; x < currentTetro.length; x++) {
+            if (currentTetro[y][x] !== 0) {
+                drawCell(currentTetroX + x, currentTetroY + y, currentTetro[y][x]);
+            }
+        }
+    }
+}
 
 function rotate_clkWise(tetro) {
     currentTetro = reverse(transpose(tetro));
@@ -98,7 +117,7 @@ function rotate_clkWise(tetro) {
 };
 
 function rotate_aClkWise(tetro) {
-    currentTetro = transpose(tetro)
+    currentTetro = transpose(reverse(tetro));
     return currentTetro
 };
 
