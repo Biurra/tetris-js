@@ -110,7 +110,7 @@ function render() {
         }
     }
 }
-
+    
 function rotate_clkWise(tetro) {
     currentTetro = reverse(transpose(tetro));
     return currentTetro
